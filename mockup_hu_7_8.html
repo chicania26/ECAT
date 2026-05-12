@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cierre de auditoría - Paquete 31030</title>
+  <style>
+    :root{
+      --adres-primary:#45c6bd;
+      --adres-primary-dark:#16837e;
+      --adres-primary-soft:#e8f8f6;
+      --adres-blue:#2d73c9;
+      --adres-yellow:#f5c400;
+      --adres-red:#e23d3d;
+      --text:#4d4d4d;
+      --muted:#6b7280;
+      --line:#d9e2e7;
+      --bg:#f5f7f8;
+      --white:#ffffff;
+      --shadow:0 10px 25px rgba(31, 41, 55, .08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:Arial, Helvetica, sans-serif;color:var(--text)}
+    .topbar{height:7px;background:linear-gradient(90deg,var(--adres-primary) 0 55%,var(--adres-yellow) 55% 70%,var(--adres-red) 70% 85%,var(--adres-blue) 85% 100%)}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .header-inner{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:74px;height:52px;border:1px solid #dff4f2;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff;color:var(--adres-primary-dark);font-weight:800;letter-spacing:1px}
+    .logo small{display:block;width:35px;height:4px;margin-top:4px;background:linear-gradient(90deg,var(--adres-yellow) 0 33%,var(--adres-red) 33% 66%,var(--adres-blue) 66%);border-radius:4px}
+    h1{margin:0;font-size:22px;color:#263238}.subtitle{margin:4px 0 0;color:var(--muted);font-size:13px}.pill{display:inline-flex;border-radius:999px;background:var(--adres-primary-soft);color:var(--adres-primary-dark);font-weight:700;font-size:13px;padding:8px 12px;border:1px solid #bde9e5}
+    main{max-width:1280px;margin:0 auto;padding:22px 24px 42px}.tabs{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:var(--shadow);margin-bottom:18px;position:sticky;top:0;z-index:20}.tab{border:0;background:transparent;color:#56646b;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer}.tab.active{background:var(--adres-primary-dark);color:#fff}.grid-decision{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px}.stack{display:flex;flex-direction:column;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.card-title{margin:0 0 12px;font-size:18px;color:#263238}.eyebrow{font-size:12px;color:var(--adres-primary-dark);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 5px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.kpi{border-radius:16px;background:#f7fafb;padding:14px}.kpi strong{display:block;color:#263238;font-size:20px;margin-top:5px}.kpi span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase}.kpi.primary{background:var(--adres-primary-soft);border:1px solid #beeae6}.kpi.primary strong{color:var(--adres-primary-dark)}
+    table{border-collapse:collapse;width:100%;font-size:13px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:520px}thead th{background:var(--adres-primary-dark);color:#fff;text-align:left;padding:12px;white-space:nowrap;position:sticky;top:0;z-index:2}tbody td{padding:12px;border-top:1px solid #edf1f3;vertical-align:top;white-space:nowrap}tbody tr:hover{background:#f0faf9}.text-right{text-align:right}.total-row{background:var(--adres-primary-soft);font-weight:800}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.list-row{display:flex;justify-content:space-between;gap:12px;border-radius:14px;background:#f7fafb;padding:12px;margin-top:8px;font-size:13px}.list-row.total{background:var(--adres-primary-dark);color:#fff;font-weight:800}.decision{position:sticky;top:82px}.decision h3{font-size:24px;margin:4px 0;color:#263238}.decision textarea{width:100%;min-height:116px;resize:vertical;border:1px solid #cfd8dc;border-radius:14px;padding:12px;font-family:inherit;font-size:13px;outline:none}.decision textarea:focus{border-color:var(--adres-primary-dark);box-shadow:0 0 0 4px rgba(69,198,189,.18)}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:800;cursor:pointer}.btn:disabled{background:#d5dde2!important;color:#8a949b!important;cursor:not-allowed;border-color:#d5dde2!important}.btn-primary{background:var(--adres-primary-dark);color:#fff}.btn-warning{background:var(--adres-yellow);color:#263238}.btn-danger{background:#fff;color:var(--adres-red);border:1px solid #ffc7c7}.btn-dark{background:#263238;color:#fff}.btn-light{background:#fff;color:#263238;border:1px solid var(--line)}.btn-group{display:grid;gap:9px;margin-top:12px}.message{margin-top:12px;border-radius:14px;border:1px solid #beeae6;background:var(--adres-primary-soft);color:var(--adres-primary-dark);font-weight:800;padding:12px;font-size:13px}.filters{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}.field{border:1px solid #cfd8dc;border-radius:12px;padding:10px;background:#fff;color:var(--text);min-width:0}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.badge{display:inline-flex;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid}.badge.ok{background:#e7f6ee;color:#137a48;border-color:#bfe6d0}.badge.partial{background:#fff8df;color:#8a6500;border-color:#f3dd8a}.badge.no{background:#fff0f0;color:#bd2424;border-color:#ffc7c7}.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.detail-grid.four{grid-template-columns:repeat(4,1fr)}.info{background:#f7fafb;border-radius:14px;padding:12px}.info span{display:block;color:var(--muted);text-transform:uppercase;font-weight:800;font-size:11px}.info strong{display:block;margin-top:5px;color:#263238;word-break:break-word}.hidden{display:none!important}.min-table{min-width:1240px}.footer-note{font-size:12px;color:var(--muted);margin-top:12px}
+    @media (max-width: 980px){.grid-decision{grid-template-columns:1fr}.decision{position:static}.kpis,.filters,.two-cols,.detail-grid,.detail-grid.four{grid-template-columns:1fr}.header-inner{align-items:flex-start;flex-direction:column}.tabs{position:static;overflow:auto}}
+  </style>
+</head>
+<body>
+<div class="topbar"></div>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">ADRES<small></small></div>
+      <div>
+        <h1>Cierre de auditoría y ordenación de gasto</h1>
+        <p class="subtitle">Paquete PQT_24_Z2 asociado al paquete 31030</p>
+      </div>
+    </div>
+    <span class="pill">Radicado 20264200031093</span>
+  </div>
+</header>
+<main>
+  <div class="tabs">
+    <button id="tabResultado" class="tab active" onclick="showTab('resultado')">Resultado de auditoría</button>
+    <button id="tabReclamaciones" class="tab" onclick="showTab('reclamaciones')">Reclamaciones</button>
+  </div>
+
+  <section id="resultadoView" class="grid-decision">
+    <div class="stack">
+      <div class="card">
+        <p class="eyebrow">Resumen del cierre de paquete</p>
+        <h2 class="card-title">Certificación y ordenación del gasto</h2>
+        <p class="subtitle">Radicado 20264200031093 · Fecha 2026-04-01 11:37 · Resultado final del paquete de reclamaciones</p>
+        <div class="kpis">
+          <div class="kpi"><span>Total reclamaciones</span><strong>7.653</strong></div>
+          <div class="kpi"><span>Aprobadas y parciales</span><strong>5.207</strong></div>
+          <div class="kpi"><span>Valor aprobado</span><strong>$ 6.662.285.869,54</strong></div>
+          <div class="kpi primary"><span>Valor a ordenar</span><strong>$ 6.662.285.872</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Resultado de auditoría</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Estado</th><th class="text-right">Cantidad</th><th class="text-right">Valor reclamado</th><th class="text-right">Valor aprobado</th><th class="text-right">Valor glosado</th></tr></thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="two-cols">
+        <div class="card"><h3 class="card-title">Descripción del evento con valor aprobado</h3><div id="eventsBody"></div></div>
+        <div class="card"><h3 class="card-title">Resumen tipo de servicio</h3><div id="servicesBody"></div></div>
+      </div>
+    </div>
+
+    <aside class="card decision">
+      <p class="eyebrow">Aprobación del paquete</p>
+      <h3>$ 6.662.285.872</h3>
+      <p class="subtitle">Valor a ordenar del paquete PQT_24_Z2 / 31030.</p>
+      <label class="eyebrow" style="margin-top:18px;display:block">Observación requerida</label>
+      <textarea id="decisionObs" oninput="toggleDecision()" placeholder="Escriba una observación para habilitar la decisión..."></textarea>
+      <div class="btn-group">
+        <button id="approveBtn" class="btn btn-primary" disabled onclick="decision('Se ha aprobado la ordenación del gasto.')">Aceptar ordenación</button>
+        <button id="reviewBtn" class="btn btn-warning" disabled onclick="decision('Se solicitó revisión del cierre del paquete.')">Solicitar revisión</button>
+        <button id="rejectBtn" class="btn btn-danger" disabled onclick="decision('Se registró el rechazo con observación.')">Rechazar</button>
+      </div>
+      <div id="decisionMsg" class="message hidden"></div>
+    </aside>
+  </section>
+
+  <section id="reclamacionesView" class="stack hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div><h2 class="card-title">Reclamaciones del paquete</h2></div>
+        <button class="btn btn-primary" onclick="downloadCSV()">Descargar Excel</button>
+      </div>
+      <div class="filters">
+        <select id="fEstado" class="field"><option value="">Estado reclamación</option></select>
+        <select id="fEvento" class="field"><option value="">Evento</option></select>
+        <select id="fDepartamento" class="field"><option value="">Departamento</option></select>
+        <input id="fNit" class="field" placeholder="Prestador (NIT)" />
+        <input id="fRec" class="field" placeholder="Reclamación ID" />
+        <input id="fFactura" class="field" placeholder="Número factura" />
+      </div>
+      <div class="actions">
+        <button class="btn btn-dark" onclick="applyFilters()">Buscar</button>
+        <button class="btn btn-light" onclick="clearFilters()">Limpiar</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap">
+        <table class="min-table">
+          <thead><tr><th>Reclamación ID</th><th>Factura</th><th>Prestador / NIT</th><th>Evento</th><th>Departamento</th><th class="text-right">Valor reclamado</th><th class="text-right">Valor aprobado</th><th class="text-right">Valor glosado</th><th>Estado</th><th>Opciones</th></tr></thead>
+          <tbody id="claimsBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pager">
+      <span id="pagerInfo"></span>
+      <div><button class="btn btn-light" id="prevBtn" onclick="prevPage()">Anterior</button> <button class="btn btn-light" id="nextBtn" onclick="nextPage()">Siguiente</button></div>
+    </div>
+    <div id="claimDetail" class="card hidden"></div>
+  </section>
+</main>
+
+<script>
+const rows = [
+  { habilitacion: "470010107801", nit: "900520510", beneficiario: "CENTROS HOSPITALARIOS DEL CARIBE S.A.S.", paquete: 31030, reclamacionID: 19351908, numeroReclamacion: "12988277", fechaRadicacion: "2025-01-07", radicadoConsolidado: "E54010725015220R001298827702", fechaRadicadoConsolidado: "2025-06-28", factura: "SME72832", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "BARRANQUILLA", departamento: "ATLANTICO", estado: "APROBADA PARCIAL", valorReclamado: 456737, valorAprobado: 8257, valorGlosado: 448480, honorarios: 0, serviciosMedicos: 0, compras: 8257, transportes: 0, items: 5 },
+  { habilitacion: "950010000101", nit: "832001966", beneficiario: "EMPRESA SOCIAL DEL ESTADO HOSPITAL SAN JOSE DEL GUAVIARE", paquete: 31030, reclamacionID: 19351992, numeroReclamacion: "13002298", fechaRadicacion: "2025-01-07", radicadoConsolidado: "E54010725015655R001300229802", fechaRadicadoConsolidado: "2025-06-28", factura: "HSJG129158", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "SAN JOSE DEL GUAVIARE", departamento: "GUAVIARE", estado: "APROBADA PARCIAL", valorReclamado: 13188600, valorAprobado: 12825700, valorGlosado: 362900, honorarios: 161600, serviciosMedicos: 2107100, compras: 1989500, transportes: 8567500, items: 80 },
+  { habilitacion: "950010000101", nit: "832001966", beneficiario: "EMPRESA SOCIAL DEL ESTADO HOSPITAL SAN JOSE DEL GUAVIARE", paquete: 31030, reclamacionID: 19352071, numeroReclamacion: "13001399", fechaRadicacion: "2025-01-07", radicadoConsolidado: "E54010725020056R001300139902", fechaRadicadoConsolidado: "2025-06-28", factura: "HSJG122987", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "SAN JOSE DEL GUAVIARE", departamento: "GUAVIARE", estado: "NO APROBADA", valorReclamado: 50800, valorAprobado: 0, valorGlosado: 50800, honorarios: 0, serviciosMedicos: 0, compras: 0, transportes: 0, items: 0 },
+  { habilitacion: "80010481001", nit: "900839869", beneficiario: "CLINICA SANTA ANA DE DIOS S.A.S.", paquete: 31030, reclamacionID: 19353322, numeroReclamacion: "13233514", fechaRadicacion: "2025-01-07", radicadoConsolidado: "E54010725030616R001323351402", fechaRadicadoConsolidado: "2025-06-29", factura: "CLSA12450", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "BARRANQUILLA", departamento: "ATLANTICO", estado: "APROBADA PARCIAL", valorReclamado: 12291109, valorAprobado: 12251109, valorGlosado: 40000, honorarios: 369700, serviciosMedicos: 11749200, compras: 132209, transportes: 0, items: 51 },
+  { habilitacion: "80010481001", nit: "900839869", beneficiario: "CLINICA SANTA ANA DE DIOS S.A.S.", paquete: 31030, reclamacionID: 19353295, numeroReclamacion: "13384071", fechaRadicacion: "2025-01-07", radicadoConsolidado: "E54010725030616R001338407102", fechaRadicadoConsolidado: "2025-06-29", factura: "CLSA11834", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "BARRANQUILLA", departamento: "ATLANTICO", estado: "APROBADA", valorReclamado: 2672905, valorAprobado: 2672905, valorGlosado: 0, honorarios: 437700, serviciosMedicos: 2174500, compras: 60705, transportes: 0, items: 20 },
+  { habilitacion: "854400042202", nit: "844004197", beneficiario: "RED SALUD CASANARE EMPRESA SOCIAL DEL ESTADO", paquete: 31030, reclamacionID: 19298393, numeroReclamacion: "13425760", fechaRadicacion: "2025-09-06", radicadoConsolidado: "E54090625083253R001342576002", fechaRadicadoConsolidado: "2025-06-09", factura: "VAFE40580", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "YOPAL", departamento: "CASANARE", estado: "NO APROBADA", valorReclamado: 198796, valorAprobado: 0, valorGlosado: 198796, honorarios: 0, serviciosMedicos: 0, compras: 0, transportes: 0, items: 0 },
+  { habilitacion: "470010090501", nit: "900267064", beneficiario: "INVERSIONES AZULUD S.A.S", paquete: 31030, reclamacionID: 19341911, numeroReclamacion: "13232502", fechaRadicacion: "27-06-2025", radicadoConsolidado: "E54270625080337R001323250202", fechaRadicadoConsolidado: "2025-06-27", factura: "7152711", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "SANTA MARTA", departamento: "MAGDALENA", estado: "APROBADA", valorReclamado: 70213, valorAprobado: 70213, valorGlosado: 0, honorarios: 0, serviciosMedicos: 0, compras: 70213, transportes: 0, items: 9 },
+  { habilitacion: "80010347301", nit: "900431550", beneficiario: "CLINICA LA VICTORIA S.A.S.", paquete: 31030, reclamacionID: 19311354, numeroReclamacion: "13832995", fechaRadicacion: "19-06-2025", radicadoConsolidado: "E54190625062239R001383299501", fechaRadicadoConsolidado: "2025-06-18", factura: "663374", naturalezaEvento: "Accidente de tránsito", evento: "Tarifa diferencial", ciudad: "BARRANQUILLA", departamento: "ATLANTICO", estado: "APROBADA PARCIAL", valorReclamado: 17310100, valorAprobado: 17129900, valorGlosado: 180200, honorarios: 0, serviciosMedicos: 604900, compras: 16525000, transportes: 0, items: 11 },
+  { habilitacion: "470010112201", nit: "900553752", beneficiario: "CLINICA DE FRACTURAS TAYRONA I.P.S. S.A.S", paquete: 31030, reclamacionID: 19313424, numeroReclamacion: "12922712", fechaRadicacion: "19-06-2025", radicadoConsolidado: "E54190625070612R001292271203", fechaRadicadoConsolidado: "2025-06-18", factura: "FE11845", naturalezaEvento: "Accidente de tránsito", evento: "Accidente de tránsito", ciudad: "SANTA MARTA", departamento: "MAGDALENA", estado: "APROBADA PARCIAL", valorReclamado: 4337000, valorAprobado: 3803100, valorGlosado: 533900, honorarios: 65700, serviciosMedicos: 3538700, compras: 198700, transportes: 0, items: 32 }
+];
+const auditSummary = [["APROBADA",2028,1672975549,1672975549,0],["APROBADA PARCIAL",3179,5989090801,4989310320.54,999780480.46],["TOTAL APROBADAS",5207,7662066350,6662285869.54,999780480.46],["NO APROBADA",2446,3188997661,0,3188997661],["TOTAL",7653,10851064011,6662285869.54,4188778141.46]];
+const eventSummary = [["Accidente de tránsito",5699470690],["Evento terrorista",11272658],["Tarifa diferencial",951542524],["Total",6662285872]];
+const serviceSummary = [["Servicios médicos",4020114894],["Compras",2108296053],["Transporte primario",310789325],["Honorarios",223085600]];
+let filtered = [...rows], page = 1, pageSize = 5, selectedId = null;
+const money = v => new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(v||0);
+const num = v => new Intl.NumberFormat('es-CO').format(v||0);
+function showTab(tab){document.getElementById('resultadoView').classList.toggle('hidden', tab!=='resultado');document.getElementById('reclamacionesView').classList.toggle('hidden', tab!=='reclamaciones');document.getElementById('tabResultado').classList.toggle('active', tab==='resultado');document.getElementById('tabReclamaciones').classList.toggle('active', tab==='reclamaciones');}
+function init(){
+  document.getElementById('auditBody').innerHTML = auditSummary.map((r,i)=>`<tr class="${(i===2||i===4)?'total-row':''}"><td>${r[0]}</td><td class="text-right">${num(r[1])}</td><td class="text-right">${money(r[2])}</td><td class="text-right">${money(r[3])}</td><td class="text-right">${money(r[4])}</td></tr>`).join('');
+  document.getElementById('eventsBody').innerHTML = eventSummary.map(e=>`<div class="list-row ${e[0]==='Total'?'total':''}"><strong>${e[0]}</strong><span>${money(e[1])}</span></div>`).join('');
+  document.getElementById('servicesBody').innerHTML = serviceSummary.map(e=>`<div class="list-row"><strong>${e[0]}</strong><span>${money(e[1])}</span></div>`).join('');
+  fillSelect('fEstado',[...new Set(rows.map(r=>r.estado))]); fillSelect('fEvento',[...new Set(rows.map(r=>r.evento))]); fillSelect('fDepartamento',[...new Set(rows.map(r=>r.departamento))]);
+  renderClaims();
+}
+function fillSelect(id, arr){const el=document.getElementById(id); arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});}
+function badge(estado){let c=''; if(estado==='APROBADA')c='ok'; else if(estado==='APROBADA PARCIAL')c='partial'; else c='no'; return `<span class="badge ${c}">${estado}</span>`;}
+function renderClaims(){
+ const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize)); if(page>totalPages) page=totalPages;
+ const slice=filtered.slice((page-1)*pageSize,page*pageSize);
+ document.getElementById('claimsBody').innerHTML=slice.map(r=>`<tr><td><strong>${r.reclamacionID}</strong></td><td>${r.factura}</td><td><strong>${r.beneficiario}</strong><br><span class="subtitle">NIT ${r.nit}</span></td><td>${r.evento}</td><td>${r.departamento}</td><td class="text-right">${money(r.valorReclamado)}</td><td class="text-right">${money(r.valorAprobado)}</td><td class="text-right">${money(r.valorGlosado)}</td><td>${badge(r.estado)}</td><td><button class="btn btn-light" onclick="showDetail(${r.reclamacionID})">Ver</button></td></tr>`).join('');
+ document.getElementById('pagerInfo').textContent=`Mostrando ${slice.length} de ${filtered.length} registros · Página ${page} de ${totalPages}`;
+ document.getElementById('prevBtn').disabled=page===1; document.getElementById('nextBtn').disabled=page===totalPages;
+}
+function getVal(id){return document.getElementById(id).value.trim();}
+function applyFilters(){const est=getVal('fEstado'), ev=getVal('fEvento'), dep=getVal('fDepartamento'), nit=getVal('fNit'), rec=getVal('fRec'), fac=getVal('fFactura').toLowerCase(); filtered=rows.filter(r=>(!est||r.estado===est)&&(!ev||r.evento===ev)&&(!dep||r.departamento===dep)&&(!nit||r.nit.includes(nit))&&(!rec||String(r.reclamacionID).includes(rec))&&(!fac||r.factura.toLowerCase().includes(fac))); page=1; selectedId=null;document.getElementById('claimDetail').classList.add('hidden');renderClaims();}
+function clearFilters(){['fEstado','fEvento','fDepartamento','fNit','fRec','fFactura'].forEach(id=>document.getElementById(id).value='');filtered=[...rows];page=1;selectedId=null;document.getElementById('claimDetail').classList.add('hidden');renderClaims();}
+function prevPage(){if(page>1){page--;renderClaims();}}
+function nextPage(){const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));if(page<totalPages){page++;renderClaims();}}
+function showDetail(id){const r=rows.find(x=>x.reclamacionID===id); if(!r)return; const box=document.getElementById('claimDetail'); box.classList.remove('hidden'); box.innerHTML=`<h3 class="card-title">Detalle de la reclamación ${r.reclamacionID}</h3><div class="detail-grid"><div class="info"><span>Habilitación</span><strong>${r.habilitacion}</strong></div><div class="info"><span>Número reclamación</span><strong>${r.numeroReclamacion}</strong></div><div class="info"><span>Fecha radicación</span><strong>${r.fechaRadicacion}</strong></div><div class="info"><span>Radicado consolidado</span><strong>${r.radicadoConsolidado}</strong></div><div class="info"><span>Fecha radicado consolidado</span><strong>${r.fechaRadicadoConsolidado}</strong></div><div class="info"><span>Ciudad</span><strong>${r.ciudad}</strong></div><div class="info"><span>Naturaleza evento</span><strong>${r.naturalezaEvento}</strong></div><div class="info"><span>Ítems</span><strong>${num(r.items)}</strong></div><div class="info"><span>Paquete</span><strong>${r.paquete}</strong></div></div><div class="detail-grid four" style="margin-top:12px"><div class="info"><span>Honorarios</span><strong>${money(r.honorarios)}</strong></div><div class="info"><span>Servicios médicos</span><strong>${money(r.serviciosMedicos)}</strong></div><div class="info"><span>Base compras</span><strong>${money(r.compras)}</strong></div><div class="info"><span>Base transportes</span><strong>${money(r.transportes)}</strong></div></div>`; box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function toggleDecision(){const enabled=document.getElementById('decisionObs').value.trim().length>0;['approveBtn','reviewBtn','rejectBtn'].forEach(id=>document.getElementById(id).disabled=!enabled);}
+function decision(text){const msg=document.getElementById('decisionMsg');msg.textContent=text;msg.classList.remove('hidden');}
+function downloadCSV(){const headers=['habilitacion','nit','beneficiario','paquete','reclamacionID','numeroReclamacion','fechaRadicacion','radicadoConsolidado','fechaRadicadoConsolidado','factura','naturalezaEvento','evento','ciudad','departamento','valorReclamado','valorAprobado','valorGlosado','estado'];const csv=[headers.join(';')].concat(filtered.map(r=>headers.map(h=>`"${String(r[h]??'').replace(/"/g,'""')}"`).join(';'))).join('\n'); const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}); const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='reclamaciones_paquete_31030.csv';a.click();URL.revokeObjectURL(url);}
+init();
+</script>
+</body>
+</html>
